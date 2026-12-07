@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{eso-pic}   % Required for background image
+\usepackage{graphicx}  % Required for background image
+\usepackage{wrapfig}   % Required for wrapping text around images
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{cellspace}
+\usepackage{amsmath, amssymb, booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{circuitikz, tikz}   % Required for circuit diagrams
+\usepackage{pgfplots}
+\usepackage{pgfplotstable} % Optional for importing data tables
+\pgfplotsset{compat=1.18}
+\graphicspath{{../img/}}
+
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\definecolor{darkGreen}{HTML}{4cba66}
+
+% Page layout
+\geometry{a4paper, margin=2.5cm}
+
+% Header and Footer
+\pagestyle{fancy}
+\chead{
+}
+\rhead{\textbf{Photonic Technologies and Applications}}
+\lhead{\textbf{Practice 3}}
+\fancyfoot[C]{\thepage} % Page number
+
+\setlength{\headheight}{85pt}
+\addtolength{\topmargin}{0cm}
+\addtolength{\textheight}{-2.5cm}
+
+\setlength{\parindent}{0pt} % No indentation
+\setlength{\parskip}{\baselineskip} % Space between paragraphs
+
+\setlength{\intextsep}{25pt} % Space between text and images
+
+\setlength\cellspacetoplimit{4pt}
+\setlength\cellspacebottomlimit{4pt}
+
+
+
+% Title format
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\begin{document}
+
+% Title page
+\newcommand\BackgroundPic{
+    \put(100,0){
+        \parbox[b][\paperheight]{\paperwidth}{
+            \centering
+            }
+            }
+            }
+            \begin{titlepage}
+            
+                % Background image
+                \AddToShipoutPicture*{\BackgroundPic}
+            
+            
+                \centering
+                \vspace*{0cm}
+                \Huge{\textbf{PRACTICES OF}}
+            
+                \vspace{0.5cm}
+                \Huge{\textbf{PHOTONIC TECHNOLOGIES AND APPLICATIONS}}
+            
+                \vspace{2cm}
+                \LARGE{\textbf{Practice 3: Optical Communication Systems.
+                Colaborative Practice}}
+                
+                \LARGE{\textbf{OPTICAL SOLITONS}}
+            
+                \vspace{0.5cm}
+                \LARGE{\textbf{}}
+            
+                \vfill
+                \large{\textbf{Author:}} \\
+                Luis Carretero López \\
+            
+                \vspace{1cm}
+                \large{\today}
+            \end{titlepage}
+% Table of contents
+\newpage
+\tableofcontents
+\newpage
+
+% Introduction
+\section{Introduction}
+Este resumen trata de explicar los solitones ópticos, su concepto y como se ven
+en la práctica.
+
+\section{Propagación de solitones en fibtras ópticas}
+En la transmisión óptica mediante fibras, los pulsos de luz tienden a distorsionarse
+a medida que se propagan, principalmente debido a la dispersión de la velocidad de
+grupo (GVD). Este fenómeno provoca que las diferentes componentes espectrales del
+pulso viajen a velocidades distintas, lo que produce un ensanchamiento temporal
+del mismo y, en consecuencia, una degradación de la señal.
+
+Cuando la potencia óptica del pulso es suficientemente elevada, entra en juego
+la no linealidad óptica del efecto Kerr, que hace que el índice de refracción
+del medio dependa de la intensidad del campo eléctrico:
+
+\begin{equation}
+n = n_0 + n_2 \left|E\right|^2
+\end{equation}
+
+Este fenómeno da lugar a la modulación autofase (SPM, \textit{Self-Phase Modulation}),
+mediante la cual el pulso genera nuevas componentes espectrales. Estas componentes
+tienden a comprimir temporalmente el pulso, contrarrestando así el ensanchamiento
+producido por la dispersion.
+
+Cuando ambos efectos se equilibran, se forma un pulso solitario estable, conocido
+como solitón óptico. En este régimen, el pulso se propaga manteniendo su forma, duración
+y amplitud a lo largo de la fibra sin sufrir dispersión.
+
+El comportamiento del pulso en la fibra puede describirse mediante la ecuación de
+Schrödinger no lineal (NLSE, \textit{Nonlinear Schrödinger Equation}):
+
+\begin{equation}
+\frac{\partial u}{\partial z} + \frac{\alpha}{2} u + i \frac{\beta_2}{2} \frac{\partial^2 u}{\partial t^2} = i \beta_0 |u|^2 u
+\label{eq:nlse}
+\end{equation}
+
+donde: 
+
+\begin{itemize}
+    \item \(u(z,t)\) es la envolvente compleja del campo eléctrico,
+    \item \(\alpha\) es el coeficiente de atenuación,
+    \item \(\beta_2\) es el coeficiente de dispersión de segundo orden,
+    \item \(\gamma\) es el coeficiente de no linealidad.
+\end{itemize}
+
+La solución estacionara de esta ecuación, correspondiente al solitón fundamental,
+se expresa como:
+
+\begin{equation}
+    \Phi(z, t) = \Phi_0 \operatorname{sech}\left(\frac{t-\left(\frac{\partial \beta}{\partial \omega}\right)z}{\tau}\right) e^{i \alpha z}
+\end{equation}
+
+donde \(\tau\) es la anchura temporal del pulso, constante a lo lardo de la propagación,
+y \(\Phi_0\) es la amplitud máxima del pulso dada por:
+
+\begin{equation}
+    \left|\Phi_0\right|^2 = -\frac{n_0}{n_2} \frac{\left(\frac{\partial^2 \beta}{\partial \omega^2}\right)_0}{\beta_0\tau^2}
+\end{equation}
+
+En esta expresón, vemos que la anchura \(\tau\) del cuadrado de la magnitud del pulso
+es independiente de la distancia \(z\), lo que confirma que el solitón mantiene su forma
+durante la propagación.
+
+\section{Solitones de orden superior}
+Además del solitón fundamental, existen solitones de orden superior, que son soluciones
+de la NLSE con una forma más compleja. Estos solitones pueden describirse como
+superposiciones de múltiples solitones fundamentales, y su dinámica de propagación
+es más complicada. Estos solitones varían su forma periódicamente durante la propagación,
+además de que la potencia necesaria para un solitón de orden \(N\) es \(N\) veces la
+potencia del solitón fundamental.
+
+\section{En la práctica}
+En la práctica, los solitones no son ideales y por tanto aparece un efecto de atenuación
+debido a las pérdidas en la fibra (\((\frac{\alpha}{2})\) en la ecuación \ref{eq:nlse}).
+Este efecto reduce gradualmente la potencia del pulso, lo que puede llevar a la desaparición del
+solitón si la potencia cae por debajo del umbral necesario para mantener el equilibrio
+entre dispersión y no linealidad.
+
+Para evitar esto se realizan amplificaciones periódicas de la señal mediante amplificadores ópticos
+distribuidos a lo largo de la fibra. Estos amplificadores regeneran el pulso, compensando
+las pérdidas y permitiendo que el solitón mantenga su forma y potencia durante largas distancias.
+
+\end{document}
